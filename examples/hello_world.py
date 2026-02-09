@@ -3,6 +3,7 @@ import time
 from pathlib import Path
 
 from llm_clients.llm_client_iflow import ModelsIFlow, LLMClientIFlow
+from llm_clients.llm_client_openrouter import ModelsOpenRouter, LLMClientOpenRouter
 
 if __name__ == '__main__':
 
@@ -10,8 +11,12 @@ if __name__ == '__main__':
     with open(config_path) as f:
         config = json.load(f)
 
-    client = LLMClientIFlow(config['iflow'])
-    model = ModelsIFlow.GLM_46
+    #client = LLMClientIFlow(config['iflow'])
+    #model = ModelsIFlow.GLM_46
+
+    client = LLMClientOpenRouter(config['openrouter'])
+    model = ModelsOpenRouter.PONY_ALPHA
+    #model = ModelsOpenRouter.DEEPSEEK_R1_0528
 
     messages = [
         {'role': 'system', 'content': 'You are a helpful assistant.'},

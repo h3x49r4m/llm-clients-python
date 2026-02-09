@@ -18,3 +18,6 @@ class ModelsOpenRouter(str, Enum):
 
     # QWEN
     QWEN3_CODER = 'qwen/qwen3-coder:free'
+
+    # PONY
+    PONY_ALPHA = 'openrouter/pony-alpha'
