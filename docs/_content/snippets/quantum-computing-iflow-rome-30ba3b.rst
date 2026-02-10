@@ -15,6 +15,10 @@ Statistics
 Reponse
 ---------
 
+User Query: Explain quantum computing in simple terms for a beginner.
+
+.. code-block:: md
+
     # Quantum Computing Explained Simply
     
     ## What is Quantum Computing?
