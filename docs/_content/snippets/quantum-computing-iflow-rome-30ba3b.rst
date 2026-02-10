@@ -1,7 +1,7 @@
 ---
 title: Quantum Computing (iflow-rome-30ba3b)
 date: 2026-02-10T03:54:22
-tags: ["iFlow", "iflow-rome-30ba3b"]
+tags: ["iFlow", "iflow-rome-30ba3b", "Quantum Computing"]
 author: "iflow-rome-30ba3b"
 snippet_id: quantum-computing-iflow-rome-30ba3b
 ---
@@ -12,13 +12,13 @@ Statistics
 - Time: 2.57s  
 - Length: 1775 chars
 
-Reponse
+Response
 ---------
 
 User Query: Explain quantum computing in simple terms for a beginner.
 
 .. code-block:: md
-
+    
     # Quantum Computing Explained Simply
     
     ## What is Quantum Computing?
