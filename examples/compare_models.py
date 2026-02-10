@@ -1,16 +1,40 @@
 import json
+import time
 from pathlib import Path
 
 from llm_clients.llm_client_iflow import ModelsIFlow, LLMClientIFlow
 from llm_clients.llm_client_openrouter import ModelsOpenRouter, LLMClientOpenRouter
 
-if __name__ == '__main__':
 
+def load_config():
     config_path = Path(__file__).parent.parent / '.env' / 'llm_providers.json'
     with open(config_path) as f:
-        config = json.load(f)
+        return json.load(f)
 
-    # User query to test
+
+def test_model(client, model_enum, messages):
+    print(f"\n{'─' * 80}")
+    print(f"Model: {model_enum.name} ({model_enum.value})")
+    print(f"{'─' * 80}")
+    try:
+        start = time.time()
+        response = client.respond(model_enum, messages)
+        elapsed = time.time() - start
+        print(response)
+        print(f"\n[STATS] Time: {elapsed:.2f}s | Length: {len(response)} chars")
+    except Exception as e:
+        print(f"ERROR: {e}")
+
+
+def test_provider_models(client_class, models_enum, api_key, messages, provider_name):
+    print(f"\n[{provider_name.upper()} MODELS]\n")
+    client = client_class(api_key)
+    for model in models_enum:
+        test_model(client, model, messages)
+
+
+def main():
+    config = load_config()
     messages = [
         {'role': 'system', 'content': 'You are a helpful assistant.'},
         {'role': 'user', 'content': 'Explain quantum computing in simple terms for a beginner.'}
@@ -22,36 +46,15 @@ if __name__ == '__main__':
     print(f"\nUser Query: {messages[1]['content']}\n")
     print("=" * 80)
 
-    # Test all iFlow models
     if 'iflow' in config:
-        print("\n[IFLOW MODELS]\n")
-        client_iflow = LLMClientIFlow(config['iflow'])
-
-        for model_enum in ModelsIFlow:
-            print(f"\n{'─' * 80}")
-            print(f"Model: {model_enum.name} ({model_enum.value})")
-            print(f"{'─' * 80}")
-            try:
-                response = client_iflow.respond(model_enum, messages)
-                print(response)
-            except Exception as e:
-                print(f"ERROR: {e}")
-
-    # Test all OpenRouter models
+        test_provider_models(LLMClientIFlow, ModelsIFlow, config['iflow'], messages, 'iflow')
     if 'openrouter' in config:
-        print("\n\n[OPENROUTER MODELS]\n")
-        client_openrouter = LLMClientOpenRouter(config['openrouter'])
-
-        for model_enum in ModelsOpenRouter:
-            print(f"\n{'─' * 80}")
-            print(f"Model: {model_enum.name} ({model_enum.value})")
-            print(f"{'─' * 80}")
-            try:
-                response = client_openrouter.respond(model_enum, messages)
-                print(response)
-            except Exception as e:
-                print(f"ERROR: {e}")
+        test_provider_models(LLMClientOpenRouter, ModelsOpenRouter, config['openrouter'], messages, 'openrouter')
 
     print("\n" + "=" * 80)
     print("COMPARISON COMPLETE")
     print("=" * 80)
+
+
+if __name__ == '__main__':
+    main()
